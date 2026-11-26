@@ -1,0 +1,714 @@
+openapi: 3.0.3
+info:
+  description: Generated from aago httpsvr router + controller sources.
+  title: simple
+  version: 1.0.0
+servers:
+  -
+    url: "http://localhost:18080"
+tags:
+  -
+    name: bs
+paths:
+  /health:
+    get:
+      operationId: GetHealth
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: alive health. want response status code? try /health?x-error-as-status=true
+      tags:
+        - bs
+  /health/ready:
+    get:
+      operationId: GetHealthReady
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: service ready. want response status code? try /health?x-error-as-status=true
+      tags:
+        - bs
+  /ping:
+    get:
+      operationId: GetPing
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: /ping
+      tags:
+        - bs
+  /ping/mysql:
+    get:
+      operationId: GetPingMysql
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: /ping/mysql
+      tags:
+        - bs
+  /ping/redis:
+    get:
+      operationId: GetPingRedis
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: /ping/redis
+      tags:
+        - bs
+  /v1/auth/access_token:
+    head:
+      operationId: HeadV1AuthAccessToken
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: detect access token validate
+      tags:
+        - bs
+    put:
+      operationId: PutV1AuthAccessToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                code:
+                  type: string
+                grant_type:
+                  pattern: "^(authorization_code|refresh_token)$"
+                  type: string
+              required:
+                - grant_type
+                - code
+              type: object
+        required: true
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: refresh access token
+      tags:
+        - bs
+  /v1/authed/users:
+    post:
+      operationId: PostV1AuthedUsers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                age:
+                  format: int32
+                  type: integer
+                username:
+                  pattern: ^\w+$
+                  type: string
+              type: object
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      security:
+        -
+          bearerAuth: []
+      summary: /v1/authed/users
+      tags:
+        - bs
+  "/v1/authed/users/{uid}":
+    delete:
+      operationId: DeleteV1AuthedUsersUid
+      parameters:
+        -
+          in: path
+          name: uid
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      security:
+        -
+          bearerAuth: []
+      summary: "/v1/authed/users/{uid}"
+      tags:
+        - bs
+    patch:
+      operationId: PatchV1AuthedUsersUid
+      parameters:
+        -
+          in: path
+          name: uid
+          required: true
+          schema:
+            format: int64
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                age:
+                  format: int32
+                  type: integer
+              required:
+                - age
+              type: object
+        required: true
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      security:
+        -
+          bearerAuth: []
+      summary: "/v1/authed/users/{uid}"
+      tags:
+        - bs
+    put:
+      operationId: PutV1AuthedUsersUid
+      parameters:
+        -
+          in: path
+          name: uid
+          required: true
+          schema:
+            format: int64
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                age:
+                  format: int32
+                  type: integer
+                username:
+                  pattern: ^\w+$
+                  type: string
+              required:
+                - username
+              type: object
+        required: true
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      security:
+        -
+          bearerAuth: []
+      summary: "/v1/authed/users/{uid}"
+      tags:
+        - bs
+  /v1/authed/users2:
+    get:
+      operationId: GetV1AuthedUsers2
+      parameters:
+        -
+          in: query
+          name: uid
+          required: true
+          schema:
+            items:
+              type: integer
+            type: array
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      security:
+        -
+          bearerAuth: []
+      summary: /v1/authed/users2
+      tags:
+        - bs
+  "/v1/authed/users2/uid/{uid}":
+    get:
+      operationId: GetV1AuthedUsers2UidUid
+      parameters:
+        -
+          in: path
+          name: uid
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      security:
+        -
+          bearerAuth: []
+      summary: "/v1/authed/users2/uid/{uid}"
+      tags:
+        - bs
+  /v1/health:
+    get:
+      operationId: GetV1Health
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: alive health
+      tags:
+        - bs
+  /v1/health/ready:
+    get:
+      operationId: GetV1HealthReady
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: service is ready or not
+      tags:
+        - bs
+  /v1/login:
+    post:
+      operationId: PostV1Login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                account:
+                  pattern: ^\d+$
+                  type: string
+                password:
+                  type: string
+                state:
+                  type: string
+              required:
+                - account
+                - password
+                - state
+              type: object
+        required: true
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: password login
+      tags:
+        - bs
+  /v1/ping:
+    get:
+      operationId: GetV1Ping
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: /v1/ping
+      tags:
+        - bs
+  /v1/restful:
+    head:
+      operationId: HeadV1Restful
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: /v1/restful
+      tags:
+        - bs
+    patch:
+      operationId: PatchV1Restful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                num:
+                  format: int32
+                  type: integer
+              type: object
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: /v1/restful
+      tags:
+        - bs
+    post:
+      operationId: PostV1Restful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                say:
+                  type: string
+              type: object
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: /v1/restful
+      tags:
+        - bs
+  "/v1/restful/{id}":
+    delete:
+      operationId: DeleteV1RestfulId
+      parameters:
+        -
+          in: path
+          name: id
+          required: true
+          schema:
+            format: int32
+            type: integer
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: "/v1/restful/{id}"
+      tags:
+        - bs
+    put:
+      operationId: PutV1RestfulId
+      parameters:
+        -
+          in: path
+          name: id
+          required: true
+          schema:
+            format: int32
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                say:
+                  type: string
+              type: object
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: "/v1/restful/{id}"
+      tags:
+        - bs
+  "/v1/restful/{response}":
+    get:
+      operationId: GetV1RestfulResponse
+      parameters:
+        -
+          in: path
+          name: response
+          required: true
+          schema:
+            type: string
+        -
+          in: query
+          name: hello
+          schema:
+            type: string
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: "/v1/restful/{response}"
+      tags:
+        - bs
+  /v1/users:
+    get:
+      operationId: GetV1Users
+      parameters:
+        -
+          description: page number
+          in: query
+          name: page
+          schema:
+            format: int32
+            type: integer
+        -
+          description: page size
+          in: query
+          name: page_size
+          schema:
+            format: int32
+            type: integer
+        -
+          description: optional page end
+          in: query
+          name: page_end
+          schema:
+            format: int32
+            type: integer
+        -
+          description: sex enum
+          in: query
+          name: sex
+          schema:
+            format: int32
+            type: integer
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: /v1/users
+      tags:
+        - bs
+  "/v1/users/page/{page}":
+    get:
+      operationId: GetV1UsersPagePage
+      parameters:
+        -
+          in: path
+          name: page
+          required: true
+          schema:
+            format: int32
+            type: integer
+        -
+          description: page number
+          in: query
+          name: page
+          schema:
+            format: int32
+            type: integer
+        -
+          description: page size
+          in: query
+          name: page_size
+          schema:
+            format: int32
+            type: integer
+        -
+          description: optional page end
+          in: query
+          name: page_end
+          schema:
+            format: int32
+            type: integer
+        -
+          description: sex enum
+          in: query
+          name: sex
+          schema:
+            format: int32
+            type: integer
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: "/v1/users/page/{page}"
+      tags:
+        - bs
+  "/v1/users/sex/{sex}":
+    get:
+      operationId: GetV1UsersSexSex
+      parameters:
+        -
+          description: sex enum
+          in: path
+          name: sex
+          required: true
+          schema:
+            format: int32
+            type: integer
+        -
+          description: page number
+          in: query
+          name: page
+          schema:
+            format: int32
+            type: integer
+        -
+          description: page size
+          in: query
+          name: page_size
+          schema:
+            format: int32
+            type: integer
+        -
+          description: optional page end
+          in: query
+          name: page_end
+          schema:
+            format: int32
+            type: integer
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: "/v1/users/sex/{sex}"
+      tags:
+        - bs
+  "/v1/users/sex/{sex}/page/{page}":
+    get:
+      operationId: GetV1UsersSexSexPagePage
+      parameters:
+        -
+          description: sex enum
+          in: path
+          name: sex
+          required: true
+          schema:
+            format: int32
+            type: integer
+        -
+          in: path
+          name: page
+          required: true
+          schema:
+            format: int32
+            type: integer
+        -
+          description: page number
+          in: query
+          name: page
+          schema:
+            format: int32
+            type: integer
+        -
+          description: page size
+          in: query
+          name: page_size
+          schema:
+            format: int32
+            type: integer
+        -
+          description: optional page end
+          in: query
+          name: page_end
+          schema:
+            format: int32
+            type: integer
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: "/v1/users/sex/{sex}/page/{page}"
+      tags:
+        - bs
+  "/v1/users/{uid}":
+    get:
+      operationId: GetV1UsersUid
+      parameters:
+        -
+          in: path
+          name: uid
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: object
+          description: OK
+      summary: "/v1/users/{uid}"
+      tags:
+        - bs
+components:
+  schemas:
+    AaGoResponse:
+      properties:
+        code:
+          format: int32
+          type: integer
+        data:
+          type: object
+        msg:
+          type: string
+      required:
+        - code
+        - msg
+      type: object
+  securitySchemes:
+    bearerAuth:
+      bearerFormat: JWT
+      description: "Authorization: Bearer <token>"
+      scheme: bearer
+      type: http

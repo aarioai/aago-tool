@@ -1,0 +1,25 @@
+22:16:28 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:16:28 skip consul register for infra-grpc: consul client not configured
+22:25:11 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:25:11 skip consul register for infra-grpc: consul client not configured
+22:59:55 
+Launch Config:
+  exec path: G:\Aa\go\src\github.com\aarioai\aago\aago-tool\demo\project\microservice\microservice.exe
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:59:55 skip consul register for infra-grpc: consul client not configured

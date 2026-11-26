@@ -1,0 +1,47 @@
+22:05:26 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:05:31 GET /ping 200 0s
+22:05:31 GET /v1/users/1 200 0s
+22:16:27 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:16:38 GET /ping 200 0s
+22:16:38 GET /v1/users/1 200 0s
+22:25:10 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:25:14 GET /ping 200 0s
+22:59:55 
+Launch Config:
+  exec path: G:\Aa\go\src\github.com\aarioai\aago\aago-tool\demo\project\simple\simple.exe
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+23:00:10 GET /ping 200 0s
+23:00:10 GET /health 200 0s
+23:11:24 
+Launch Config:
+  exec path: G:\Aa\go\src\github.com\aarioai\aago\aago-tool\demo\project\simple\simple.exe
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+23:11:26 GET /ping 200 504µs
+23:11:26 GET /ping/ 200 0s
+23:11:26 GET /ping 200 0s

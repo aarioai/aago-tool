@@ -1,0 +1,73 @@
+03:36:38 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+10:19:25 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+10:20:16 stop: app_test
+10:20:18 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+10:20:47 stop: app_test
+10:20:50 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+14:15:30 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+17:24:47 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:11:48 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:12:33 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:16:37 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:16:43 
+Launch Config:
+  git version: 
+  env: local
+  timezone: Asia/Shanghai
+  mock: false
+
+22:20:12 stop: app_test

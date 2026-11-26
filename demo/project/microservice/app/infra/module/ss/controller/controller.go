@@ -1,0 +1,49 @@
+package controller
+
+import (
+	"project/microservice/app/infra/cache"
+	"project/microservice/app/infra/module/ss"
+	"project/microservice/app/infra/module/ss/model"
+	"project/microservice/app/infra/service"
+	"sync"
+	"time"
+
+	"github.com/aarioai/aago-driver/driver/index"
+	"github.com/aarioai/aago-driver/driver/mongodb"
+	"github.com/aarioai/aago/aa"
+)
+
+type Controller struct {
+	app   *aa.App
+	loc   *time.Location
+	h     *cache.Cache
+	mongo *mongodb.Model
+	m     *model.Model
+	s     *service.Service
+	ss    *ss.Service
+}
+
+var (
+	ctrlOnce sync.Once
+	ctrlObj  *Controller
+)
+
+func New(app *aa.App) *Controller {
+	ctrlOnce.Do(func() {
+		s := service.New(app)
+		ctrlObj = &Controller{
+			app:   app,
+			loc:   app.Config.TimeLocation,
+			h:     s.Cache(),
+			mongo: s.Mongo(),
+			m:     model.New(app),
+			s:     s,
+			ss:    ss.New(app),
+		}
+	})
+	return ctrlObj
+}
+
+func (c *Controller) mo(t index.Entity) *mongodb.ORMS {
+	return c.mongo.ORM(t)
+}

@@ -1,0 +1,60 @@
+#!/bin/bash
+set -euo pipefail
+
+# Version: 2025-06-18
+
+# https://github.com/aarioai/opt
+. /opt/aa/lib/aa-posix-lib.sh
+
+# copy this file to your project <project>/cmd/cmd
+
+readonly AA_GITHUB="github.com/aarioai"
+readonly AAGO="${AA_GITHUB}/aago"
+readonly AAGO_TOOL="${AA_GITHUB}/aago-tool"
+readonly MOD_ROOT="${GOPATH}/pkg/mod/${AA_GITHUB}"
+
+CUR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly CUR
+
+ROOT_DIR="$(cd "${CUR}/.." && pwd)"
+readonly ROOT_DIR
+
+declare repo_cmd
+
+findRepoCmdDir(){
+  Info "checking go.mod file"
+  if [ ! -f "${ROOT_DIR}/go.mod" ];then
+    go mod init
+  fi
+  go mod tidy
+  go get -u "$AAGO"
+  go get -u "$AAGO"  # double check update
+  go get -u "$AAGO_TOOL"
+  go get -u "$AAGO_TOOL"
+
+  Info "detecting aago-tool version"
+  version=$(grep "$AAGO_TOOL v" go.mod | sed -E 's/.*(v[0-9]+\.[0-9]+\.[0-9]+(-[0-9a-f.]+)?).*/\1/')
+  Info "aago-tool version: ${version}"
+  # Go module cache path encodes the version with ! for uppercase; use the path as recorded.
+  repo_cmd="${MOD_ROOT}/aago-tool@${version}/cmd"
+  if [ ! -d "$repo_cmd" ]; then
+    # fallback: find latest matching directory
+    repo_cmd=$(ls -d "${MOD_ROOT}"/aago-tool@*/cmd 2>/dev/null | tail -n1 || true)
+  fi
+  [ -d "$repo_cmd" ] || Panic "missing aago-tool cmd under ${MOD_ROOT}"
+}
+
+run(){
+  findRepoCmdDir
+  local base="${repo_cmd}/cmd-base.sh"
+  [ -f "$base" ] || Panic "$base not found"
+  Info "${base} ${ROOT_DIR} ${*}"
+  "$base" "$ROOT_DIR" "$@"
+}
+
+main(){
+  findRepoCmdDir
+  run "$@"
+}
+
+main "$@"
